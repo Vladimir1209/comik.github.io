@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f7cff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Комбинаторика">
+<title>Комбинаторика — интерактивный тренажёр</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#1b2333;--muted:#6b7589;--line:#e3e8f0;--accent:#4f7cff;--accent2:#ff7a45;--ok:#22a06b;--bad:#e5484d;--soft:#eaf0ff;--shadow:0 6px 24px rgba(30,50,90,.08)}
+[data-theme=dark]{--bg:#0e121b;--panel:#161c29;--ink:#e8edf7;--muted:#8d98ad;--line:#262f42;--accent:#6b93ff;--accent2:#ff9266;--ok:#3ccf91;--bad:#ff6b70;--soft:#1d2740;--shadow:0 6px 24px rgba(0,0,0,.35)}
+@media(prefers-color-scheme:dark){[data-theme=auto]{--bg:#0e121b;--panel:#161c29;--ink:#e8edf7;--muted:#8d98ad;--line:#262f42;--accent:#6b93ff;--accent2:#ff9266;--ok:#3ccf91;--bad:#ff6b70;--soft:#1d2740;--shadow:0 6px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+aside{background:var(--panel);border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+h1{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin-bottom:12px}
+.total{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}.total i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));transition:.4s}
+.topic{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--ink);padding:8px 10px;border-radius:12px;cursor:pointer;font:inherit;margin:2px 0}
+.topic:hover{background:var(--soft)}.topic.on{background:var(--soft);border-color:var(--accent)}
+.topic .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--line);flex:none}
+.topic.done .n{background:var(--ok);color:#fff}.topic .t{flex:1;font-size:13.5px;line-height:1.25}
+.pips{display:flex;gap:3px}.pips b{width:7px;height:7px;border-radius:50%;background:var(--line)}.pips b.f{background:var(--accent)}
+main{padding:22px 28px;max-width:1100px;width:100%}
+.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.head h2{margin:0;font-size:24px;flex:1}
+.tabs{display:flex;gap:6px;background:var(--panel);padding:5px;border-radius:14px;border:1px solid var(--line);width:max-content;max-width:100%;overflow:auto;margin-bottom:16px}
+.tabs button{border:0;background:none;color:var(--muted);padding:8px 16px;border-radius:10px;cursor:pointer;font:inherit;font-weight:600;white-space:nowrap}
+.tabs button.on{background:var(--accent);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:16px}.idea{font-size:16px}
+.formula{font-family:"Cambria Math","STIX Two Math",Georgia,serif;font-size:17px;background:var(--soft);border-left:4px solid var(--accent);padding:8px 12px;border-radius:8px;margin:6px 0}
+.trap{border-left-color:var(--accent2)}ul.chk{list-style:none;padding:0;margin:0}ul.chk li{padding:4px 0}ul.chk input{margin-right:8px;accent-color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin-bottom:12px}
+.controls label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+input,select,button.b{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+input[type=number]{width:84px}input[type=range]{padding:0;accent-color:var(--accent)}
+button.b{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}button.b.ghost{background:none;color:var(--ink);border-color:var(--line)}button.b:hover{filter:brightness(1.08)}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px;overflow:auto}
+.notes{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+svg.chart{width:100%;height:auto;display:block}.ct{font-weight:700;font-size:14px;fill:var(--ink)}.tl{font-size:10.5px;fill:var(--muted)}.grid{stroke:var(--line)}
+.bar{fill:var(--accent);transition:.2s}.bar.neg{fill:var(--accent2)}.bar:hover,.bar.hl{fill:var(--accent2)}.ln{fill:none;stroke:var(--accent);stroke-width:2.5}.dot{fill:var(--accent2)}
+svg text{font-family:inherit}.sv-t{fill:var(--ink);font-size:13px}.sv-m{fill:var(--muted);font-size:11px}
+table.hm{border-collapse:collapse;margin:auto}table.hm td,table.hm th{border:1px solid var(--line);padding:4px 9px;text-align:center;font-size:13px;min-width:34px}
+.q{font-size:18px;margin:6px 0 14px}.row{display:flex;gap:8px;flex-wrap:wrap}.row input{font-size:18px;width:240px}
+.fb{margin-top:12px;font-weight:600;min-height:24px}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}.sol{font-weight:400;color:var(--muted);white-space:pre-wrap}
+.stat{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:13px}
+.bigpips{display:flex;gap:6px;margin:10px 0}.bigpips b{width:34px;height:10px;border-radius:6px;background:var(--line)}.bigpips b.f{background:var(--ok)}
+.res{width:100%;border-collapse:collapse}.res td,.res th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.pill{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}.pill.g{background:color-mix(in srgb,var(--ok) 22%,transparent);color:var(--ok)}.pill.r{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;max-height:50vh}main{padding:14px}}
+
+.cap{font-weight:700;font-size:13.5px;text-align:center;margin:6px 4px 2px;color:var(--ink)}
+.ib{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer;padding:0;flex:none}
+#menu,.topnav{display:none}.backdrop{display:none}
+.head h2{min-width:0}
+.kp{display:none}
+@media(max-width:700px){
+.tl{font-size:11.5px}.sv-m{font-size:12px}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{touch-action:manipulation;padding-bottom:calc(76px + env(safe-area-inset-bottom));font-size:15px}
+.app{display:block}
+#menu{display:grid}.topnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;color:var(--muted);font-size:13px}.topnav .ib{width:56px;height:38px;font-size:22px}
+.backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;z-index:20}.backdrop.open{opacity:1;pointer-events:auto}
+aside{position:fixed;left:0;right:0;bottom:0;top:auto;height:80vh;max-height:none;border:0;border-radius:22px 22px 0 0;transform:translateY(105%);transition:transform .3s;z-index:30;padding:16px 12px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+aside.open{transform:none}aside h1{text-align:center}
+.topic{padding:11px 10px;font-size:15px}
+main{padding:0 12px 16px;max-width:none}
+.head{position:sticky;top:0;z-index:10;background:var(--bg);padding:calc(8px + env(safe-area-inset-top)) 0 8px;margin:0;display:flex;gap:10px;align-items:center;flex-wrap:nowrap}
+.head h2{font-size:17px;line-height:1.2;flex:1}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;width:100%;max-width:none;margin:0;border-radius:18px 18px 0 0;border:0;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;box-shadow:0 -6px 24px rgba(0,0,0,.14);overflow:visible}
+.tabs button{padding:6px 2px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:1px;border-radius:12px}
+.tabs button::before{font-size:20px;line-height:1.15}
+.tabs button:nth-child(1)::before{content:"📖"}.tabs button:nth-child(2)::before{content:"🎛️"}.tabs button:nth-child(3)::before{content:"✏️"}.tabs button:nth-child(4)::before{content:"🏁"}
+.card{padding:14px;border-radius:16px;margin-bottom:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.controls label{min-width:0;font-size:12px}.controls label:has(input[type=text]),.controls label:has(select){grid-column:1/-1}
+.controls input,.controls select{width:100%!important;min-height:44px}.controls .b{width:100%;min-height:44px}
+input,select,button.b{font-size:16px}button.b{min-height:44px}
+.stage{padding:2px;border-radius:12px}
+.notes{font-size:12.5px;line-height:1.5;word-break:break-word;padding:10px 12px}
+.formula{font-size:15.5px;padding:8px 10px}.idea{font-size:15.5px}
+table.hm{font-size:12px}table.hm td,table.hm th{padding:3px 4px;min-width:24px;font-size:12px}
+.q{font-size:17px;line-height:1.45}.row{display:flex;gap:8px}.row input{width:100%;font-size:26px;text-align:center;min-height:56px;flex:1 1 100%}.row .b{flex:1 1 30%;padding:8px 6px;font-size:14px}
+.fb{font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.kp button{min-height:54px;font-size:22px;font-weight:600;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-family:inherit}
+.kp button:active{background:var(--soft);transform:scale(.97)}.kp .go{background:var(--accent);color:#fff;border-color:var(--accent);font-size:17px}.kp .del{color:var(--bad)}
+.res td,.res th{font-size:13px;padding:6px 4px}
+input[readonly]{caret-color:transparent}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="drawer"><div class="sub" style="text-align:center">Выберите тему</div>
+<h1>Комбинаторика</h1><div class="sub">14 тем · теория → визуализация → тренажёр → экзамен</div>
+<div class="total"><i id="totbar"></i></div><div class="sub" id="totlbl"></div>
+<div id="list"></div>
+<div style="margin-top:12px;display:flex;gap:8px"><button class="b ghost" id="reset">Сбросить прогресс</button></div>
+</aside>
+<main>
+<div class="head"><button class="ib" id="menu" aria-label="Темы">☰</button><h2 id="title"></h2><button class="ib" id="theme" aria-label="Тема">🌓</button></div>
+<div class="topnav"><button class="ib" id="prev">‹</button><span id="tcount"></span><button class="ib" id="next">›</button></div>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+</main>
+</div>
+<script>
+"use strict";
+const big=BigInt;
+const absB=x=>x<0n?-x:x;
+const gcdB=(a,b)=>{a=absB(a);b=absB(b);while(b){[a,b]=[b,a%b]}return a};
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+const _f=[1n];const fact=n=>{for(let i=_f.length;i<=n;i++)_f.push(_f[i-1]*big(i));return _f[n]};
+const comb=(n,k)=>(k<0||k>n)?0n:fact(n)/(fact(k)*fact(n-k));
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(a,k)=>shuffle(a.slice()).slice(0,k);
+const lcm=(a,b)=>a/gcd(a,b)*b;
+const PAL=["#4f7cff","#ff7a45","#22a06b","#b668e8","#e8b923","#e8548c","#25b5c4","#8a8f98"];
+
+class Q{constructor(n,d=1n){n=big(n);d=big(d);if(d<0n){n=-n;d=-d}const g=gcdB(n,d)||1n;this.n=n/g;this.d=d/g}
+ add(o){return new Q(this.n*o.d+o.n*this.d,this.d*o.d)}sub(o){return new Q(this.n*o.d-o.n*this.d,this.d*o.d)}
+ mul(o){return new Q(this.n*o.n,this.d*o.d)}div(o){return new Q(this.n*o.d,this.d*o.n)}
+ z(){return this.n===0n}num(){return Number(this.n)/Number(this.d)}toString(){return this.d===1n?this.n.toString():this.n+"/"+this.d}}
+const q=(n,d=1n)=>new Q(n,d);const Z0=q(0),Z1=q(1);
+const sMul=(a,b,n)=>{const c=Array.from({length:n},()=>Z0);for(let i=0;i<Math.min(n,a.length);i++){if(a[i].z())continue;for(let j=0;j<Math.min(b.length,n-i);j++)c[i+j]=c[i+j].add(a[i].mul(b[j]))}return c};
+const pad=(a,n)=>{a=a.slice();while(a.length<n)a.push(Z0);return a};
+const sInv=(a,n)=>{a=pad(a,n);const b=[Z1.div(a[0])];for(let k=1;k<n;k++){let s=Z0;for(let i=1;i<=k;i++)s=s.add(a[i].mul(b[k-i]));b.push(Z0.sub(s).div(a[0]))}return b};
+const ratSeries=(P,Qq,n)=>{const a=[];for(let k=0;k<n;k++){let s=k<P.length?P[k]:Z0;for(let i=1;i<=Math.min(k,Qq.length-1);i++)s=s.sub(Qq[i].mul(a[k-i]));a.push(s.div(Qq[0]))}return a};
+const linRec=(c,init,n)=>{const a=init.map(big);while(a.length<n){let s=0n;for(let i=0;i<c.length;i++)s+=big(c[i])*a[a.length-1-i];a.push(s)}return a.slice(0,n)};
+const convB=(a,b)=>{const r=Array(a.length+b.length-1).fill(0n);a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y));return r};
+const st2=(n,k)=>{const S=Array.from({length:n+2},()=>Array(k+2).fill(0n));S[0][0]=1n;for(let i=1;i<=n;i++)for(let j=1;j<=Math.min(i,k);j++)S[i][j]=big(j)*S[i-1][j]+S[i-1][j-1];return S[n][k]};
+const derang=n=>{let a=1n,b=0n;if(n===0)return 1n;for(let i=2;i<=n;i++)[a,b]=[b,big(i-1)*(a+b)];return b};
+const phi=n=>{let c=0;for(let i=1;i<=n;i++)if(gcd(i,n)===1)c++;return c};
+const catalan=n=>comb(2*n,n)/big(n+1);
+const josephus=n=>2*(n-2**Math.floor(Math.log2(n)))+1;
+const parseInts=s=>String(s).split(/[\s,;]+/).filter(x=>x!=="").map(Number).filter(Number.isFinite);
+const fmtN=v=>{const a=Math.abs(v);return a>=1e6?v.toExponential(1):(Number.isInteger(v)?String(v):v.toFixed(2))};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+// complex
+const cadd=(a,b)=>[a[0]+b[0],a[1]+b[1]],csub=(a,b)=>[a[0]-b[0],a[1]-b[1]],cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cabs=a=>Math.hypot(a[0],a[1]);const cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const cpow=(a,n)=>{let r=[1,0];for(let i=0;i<n;i++)r=cmul(r,a);return r};
+function roots(c){const d=c.length,co=[1,...c.map(x=>-Number(x))];const f=z=>{let a=[co[0],0];for(let i=1;i<=d;i++)a=cadd(cmul(a,z),[co[i],0]);return a};
+ let r=[],p=[1,0];for(let i=0;i<d;i++){r.push(p);p=cmul(p,[0.4,0.9])}
+ for(let it=0;it<600;it++)for(let i=0;i<d;i++){let den=[1,0];for(let j=0;j<d;j++)if(i!==j)den=cmul(den,csub(r[i],r[j]));if(cabs(den)>1e-300)r[i]=csub(r[i],cdiv(f(r[i]),den))}return r}
+function solveC(A,b){const n=A.length,M=A.map((row,i)=>[...row,[b[i],0]]);for(let i=0;i<n;i++){let p=i;for(let r=i;r<n;r++)if(cabs(M[r][i])>cabs(M[p][i]))p=r;if(cabs(M[p][i])<1e-9)throw 0;[M[i],M[p]]=[M[p],M[i]];for(let r=0;r<n;r++)if(r!==i){const f=cdiv(M[r][i],M[i][i]);M[r]=M[r].map((x,j)=>csub(x,cmul(f,M[i][j])))}}return M.map((row,i)=>cdiv(row[n],row[i]))}
+const cfmt=(z,w)=>Math.abs(z[1])<1e-8?(w&&z[0]<0?"("+z[0].toPrecision(4).replace(/\.?0+$/,"")+")":z[0].toPrecision(4).replace(/\.?0+$/,"")):`(${z[0].toFixed(3)}${z[1]>=0?"+":"-"}${Math.abs(z[1]).toFixed(3)}i)`;
+// permutations/groups
+function cyclesOf(p){const seen=new Set(),res=[];for(let i=0;i<p.length;i++)if(!seen.has(i)){const c=[];let j=i;while(!seen.has(j)){seen.add(j);c.push(j);j=p[j]}res.push(c)}return res}
+function groupPerms(kind,n){const rot=[];for(let j=0;j<n;j++)rot.push([...Array(n).keys()].map(i=>(i+j)%n));if(kind==="C")return rot;const ref=[];for(let j=0;j<n;j++)ref.push([...Array(n).keys()].map(i=>((j-i)%n+n)%n));return rot.concat(ref)}
+const CUBE=[["тождественное",1,[1,1,1,1,1,1]],["на ±90° вокруг оси через центры граней",6,[1,1,4]],["на 180° вокруг оси через центры граней",3,[1,1,2,2]],["на 180° вокруг оси через середины рёбер",6,[2,2,2]],["на ±120° вокруг диагонали куба",8,[3,3]]];
+const TETRA=[["тождественное",1,[1,1,1,1]],["на ±120° вокруг оси через вершину",8,[1,3]],["на 180° вокруг оси через середины рёбер",3,[2,2]]];
+function cycleTypes(kind,n){const m=new Map();const add=(t,c)=>{const k=t.join(",");m.set(k,{t,m:(m.get(k)?.m||0)+c})};
+ if(kind==="cube"){CUBE.forEach(r=>add(r[2],r[1]));return{ct:[...m.values()],g:24}}
+ if(kind==="tetra"){TETRA.forEach(r=>add(r[2],r[1]));return{ct:[...m.values()],g:12}}
+ const ps=groupPerms(kind,n);ps.forEach(p=>add(cyclesOf(p).map(c=>c.length).sort((a,b)=>a-b),1));return{ct:[...m.values()],g:ps.length}}
+const polyaCount=({ct,g},k)=>ct.reduce((s,x)=>s+big(x.m)*big(k)**big(x.t.length),0n)/big(g);
+function polyaTwo({ct,g}){let tot=[];ct.forEach(({t,m})=>{let poly=[1n];t.forEach(l=>{const f=Array(l+1).fill(0n);f[0]=1n;f[l]+=1n;poly=convB(poly,f)});poly.forEach((x,i)=>tot[i]=(tot[i]||0n)+big(m)*x)});return tot.map(x=>x/big(g))}
+const fmtCT=t=>{const c={};t.forEach(l=>c[l]=(c[l]||0)+1);return Object.keys(c).map(l=>`x${l}`+(c[l]>1?`^${c[l]}`:"")).join("·")};
+
+// ───────── SVG-помощники ─────────
+function svgBars(vals,labels,title,hl=-1){const W=SW,H=SH,L=NARROW?38:52,R=8,T=14,Bm=36;vals=vals.map(Number);const mx=Math.max(0,...vals)||1,mn=Math.min(0,...vals),n=vals.length,bw=(W-L-R)/n,rng=(mx-mn)||1;const Y=v=>H-Bm-(H-Bm-T)*(v-mn)/rng;
+ let s=`<div class="cap">${esc(title)}</div><svg viewBox="0 0 ${W} ${H}" class="chart">`;
+ for(let i=0;i<=4;i++){const v=mn+rng*i/4,y=Y(v);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="grid"/><text x="${L-6}" y="${y+4}" class="tl" text-anchor="end">${fmtN(v)}</text>`}
+ const step=Math.ceil(n/(NARROW?8:18));
+ vals.forEach((v,i)=>{const x=L+i*bw,y0=Y(0),y1=Y(v);s+=`<rect class="bar${v<0?" neg":""}${i===hl?" hl":""}" x="${x+1.5}" y="${Math.min(y0,y1)}" width="${Math.max(1,bw-3)}" height="${Math.abs(y0-y1)}" rx="3"><title>${labels?labels[i]:i}: ${v}</title></rect>`;
+  if(n<=(NARROW?10:22))s+=`<text x="${x+bw/2}" y="${(v<0?y1+12:y1-4)}" class="tl" text-anchor="middle">${fmtN(v)}</text>`;
+  if(i%step===0)s+=`<text x="${x+bw/2}" y="${H-Bm+16}" class="tl" text-anchor="middle">${labels?labels[i]:i}</text>`});
+ return s+"</svg>"}
+function svgLine(ys,title){const W=SW,H=SH,L=NARROW?42:56,R=14,T=14,Bm=26;ys=ys.map(Number);const log=ys.every(y=>y>0)&&Math.max(...ys)/Math.min(...ys)>1e3;const tr=log?Math.log10:(x=>x);const t=ys.map(tr),lo=Math.min(...t),hi=Math.max(...t),rg=(hi-lo)||1;
+ const P=t.map((v,i)=>[L+(W-L-R)*i/Math.max(1,t.length-1),H-Bm-(H-Bm-T)*(v-lo)/rg]);
+ let s=`<div class="cap">${esc(title)}${log?" (лог. шкала)":""}</div><svg viewBox="0 0 ${W} ${H}" class="chart">`;
+ for(let i=0;i<=4;i++){const y=H-Bm-(H-Bm-T)*i/4,v=lo+rg*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="grid"/><text x="${L-6}" y="${y+4}" class="tl" text-anchor="end">${fmtN(log?10**v:v)}</text>`}
+ s+=`<path class="ln" d="M${P.map(p=>p.join(",")).join("L")}"/>`;P.forEach((p,i)=>s+=`<circle class="dot" cx="${p[0]}" cy="${p[1]}" r="3.5"><title>n=${i}: ${ys[i]}</title></circle>`);return s+"</svg>"}
+const gifPal=i=>PAL[i%PAL.length];
+let NARROW,SW,SH;const setSize=()=>{const w=typeof innerWidth==="number"?innerWidth:1000;NARROW=w<700;SW=NARROW?360:720;SH=NARROW?300:380};setSize();
+
+// ───────── Визуализации (спецификации) ─────────
+const num=(id,label,value,min,max)=>({id,label,type:"num",value,min,max});
+const txt=(id,label,value,w)=>({id,label,type:"text",value,w});
+const sel=(id,label,options)=>({id,label,type:"select",options,value:options[0]});
+const btn=(label,on,ghost)=>({type:"btn",label,on,ghost});
+function* gen(mode,n,k){const el=[...Array(n).keys()].map(x=>x+1);
+ function* perm(cur,used){if(cur.length===k){yield cur.slice();return}for(const x of el)if(!used.has(x)){used.add(x);cur.push(x);yield*perm(cur,used);cur.pop();used.delete(x)}}
+ function* prod(cur){if(cur.length===k){yield cur.slice();return}for(const x of el){cur.push(x);yield*prod(cur);cur.pop()}}
+ function* cmb(st,cur,rep){if(cur.length===k){yield cur.slice();return}for(let i=st;i<el.length;i++){cur.push(el[i]);yield*cmb(rep?i:i+1,cur,rep);cur.pop()}}
+ if(mode==="Размещения"||mode==="Перестановки")yield*perm([],new Set());else if(mode==="Размещения с повторениями")yield*prod([]);else yield*cmb(0,[],mode==="Сочетания с повторениями")}
+const VIZ=[
+{controls:[num("n","n",6,1,14),num("k","k",3,0,14),sel("m","Схема",["Сочетания","Размещения","Перестановки","Размещения с повторениями","Сочетания с повторениями"])],
+ render({n,k,m}){if(m==="Перестановки")k=n;if(m==="Размещения"||m==="Сочетания")k=Math.min(k,n);let r,f;
+  if(m==="Размещения"){r=fact(n)/fact(n-k);f=`A(${n},${k}) = n!/(n−k)!`}else if(m==="Размещения с повторениями"){r=big(n)**big(k);f=`${n}^${k}`}else if(m==="Перестановки"){r=fact(n);f=`P(${n}) = ${n}!`}else if(m==="Сочетания"){r=comb(n,k);f=`C(${n},${k}) = n!/(k!(n−k)!)`}else{r=comb(n+k-1,k);f=`C(${n}+${k}−1,${k})`}
+  const it=gen(m,n,k),lst=[];for(let i=0;i<40;i++){const x=it.next();if(x.done)break;lst.push(x.value.join(""))}
+  const rows=Math.min(n,NARROW?10:14)+1,W=SW,sp=Math.min(56,(W-16)/rows),rr=Math.min(17,sp*.46),rh=Math.min(36,rr*2+5),H=rows*rh+10;
+  let s=`<div class="cap">Треугольник Паскаля${n>rows-1?` (первые ${rows} строк)`:""}</div><svg viewBox="0 0 ${W} ${H}" class="chart">`;
+  for(let a=0;a<rows;a++)for(let b=0;b<=a;b++){const x=W/2+(b-a/2)*sp,y=rh/2+5+a*rh,hh=a===n&&b===k,v=comb(a,b);s+=`<circle cx="${x}" cy="${y}" r="${rr}" fill="${hh?"var(--accent2)":"var(--soft)"}" stroke="var(--line)"/><text x="${x}" y="${y+rr*.28}" text-anchor="middle" class="sv-t" style="font-size:${Math.max(7,rr*(v>999n?.55:v>99n?.68:.82))}px;${hh?"fill:#fff;font-weight:700":""}">${v}</text>`}
+  return{stage:s+"</svg>",notes:`${f} = ${r}\nПервые варианты (${Math.min(40,Number(r))} из ${r}):\n${lst.join("  ")}`}}},
+{controls:[num("A","|A|",30,0,999),num("B","|B|",25,0,999),num("C","|C|",20,0,999),num("AB","|A∩B|",10,0,999),num("AC","|A∩C|",8,0,999),num("BC","|B∩C|",6,0,999),num("ABC","|A∩B∩C|",3,0,999),num("U","|U|",60,0,9999)],
+ render(v){const{A,B,C,AB,AC,BC,ABC,U}=v;const r={a:A-AB-AC+ABC,b:B-AB-BC+ABC,c:C-AC-BC+ABC,ab:AB-ABC,ac:AC-ABC,bc:BC-ABC,abc:ABC};const un=A+B+C-AB-AC-BC+ABC;const ok=Object.values(r).every(x=>x>=0);
+  const pos={a:[92,98],b:[268,98],c:[180,276],ab:[180,86],ac:[140,178],bc:[220,178],abc:[180,140]};
+  let s=`<svg viewBox="0 0 360 340" class="chart" style="max-width:520px;margin:auto"><rect x="2" y="2" width="356" height="336" rx="14" fill="none" stroke="var(--line)"/><text x="12" y="22" class="sv-m">U = ${U}</text>`;
+  [[135,130,PAL[0]],[225,130,PAL[1]],[180,208,PAL[2]]].forEach(([x,y,c])=>s+=`<circle cx="${x}" cy="${y}" r="88" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="2.5"/>`);
+  s+=`<text x="30" y="52" class="ct" style="font-size:18px">A</text><text x="318" y="52" class="ct" style="font-size:18px">B</text><text x="180" y="330" class="ct" style="font-size:18px" text-anchor="middle">C</text>`;
+  for(const k in pos)s+=`<text x="${pos[k][0]}" y="${pos[k][1]+6}" text-anchor="middle" class="ct" style="font-size:${k.length>1?15:18}px;fill:${r[k]<0?"var(--bad)":"var(--ink)"}">${r[k]}</text>`;
+  s+=`<text x="346" y="326" text-anchor="end" class="sv-m">вне: ${U-un}</text></svg>`;
+  return{stage:s,notes:`|A∪B∪C| = ${A}+${B}+${C} − ${AB} − ${AC} − ${BC} + ${ABC} = ${un}\nВне множеств: |U| − |A∪B∪C| = ${U-un}\n${ok?"Сумма областей = "+Object.values(r).reduce((x,y)=>x+y,0)+" (совпадает с объединением)":"⚠ Данные несовместны: отрицательная область"}`}}},
+{controls:[num("n","n (≤9)",5,1,9),txt("a","a₀,a₁,…","1,2,4,8,16,32",200)],
+ render({n,a}){a=parseInts(a);const mx=Number(st2(n,Math.max(1,Math.floor(n/2)+1)))||1;let t=`<table class="hm"><tr><th>n\\k</th>${[...Array(n+1).keys()].map(j=>`<th>${j}</th>`).join("")}</tr>`;
+  for(let i=0;i<=n;i++){t+=`<tr><th>${i}</th>`;for(let j=0;j<=n;j++){const v=j<=i?st2(i,j):0n;t+=`<td style="background:rgba(79,124,255,${v?0.08+0.6*Math.min(1,Number(v)/mx):0})">${v?v:"·"}</td>`}t+="</tr>"}t+="</table>";
+  let notes=`x^n = Σ S(n,k)·x^(k)   (x^(k) — убывающий факториал x(x−1)…(x−k+1))\n`+[...Array(Math.min(n,5)).keys()].map(i=>i+1).map(m=>`x^${m} = `+[...Array(m).keys()].map(k=>k+1).filter(k=>st2(m,k)>0n).map(k=>`${st2(m,k)}·x(${k})`).join(" + ")).join("\n");
+  if(a.length){const b=a.map((_,m)=>a.slice(0,m+1).reduce((s,x,k)=>s+Number(comb(m,k))*x,0));const back=b.map((_,m)=>b.slice(0,m+1).reduce((s,x,k)=>s+(-1)**(m-k)*Number(comb(m,k))*x,0));notes+=`\n\na = [${a}]\nb_n = ΣC(n,k)·a_k = [${b}]\nобращение: [${back}] ${JSON.stringify(back)===JSON.stringify(a)?"✔ совпало с a":"✘"}`}
+  return{stage:`<div style="padding:10px;text-align:center"><div class="sv-m" style="margin-bottom:6px">Числа Стирлинга 2-го рода S(i,j)</div>${t}</div>`,notes}}},
+{controls:[txt("c","c₁…c_d","1,1",120),txt("i","a₀…","0,1",120),num("n","членов",20,3,60)],
+ render({c,i,n}){c=parseInts(c);i=parseInts(i);if(!c.length||i.length<c.length)return{stage:"",notes:"Нужно d коэффициентов и не меньше d начальных значений"};
+  const a=linRec(c,i,n),r=roots(c);const ch=`x^${c.length}`+c.map((v,j)=>` ${v>0?"−":"+"} ${Math.abs(v)}x^${c.length-1-j}`).join("");const mr=Math.max(...r.map(cabs));
+  return{stage:svgLine(a,"члены a_n"),notes:`a = [${a.slice(0,16)}${a.length>16?", …":""}]\nХарактеристическое уравнение: ${ch} = 0\nКорни: ${r.map(cfmt).join(",  ")}\nmax|r| = ${mr.toFixed(4)} → рост порядка ${mr.toFixed(3)}^n`+(Number(a[a.length-2])?`\na_{n+1}/a_n ≈ ${(Number(a[a.length-1])/Number(a[a.length-2])).toFixed(6)}`:"")}}},
+{controls:[sel("mode","Сюжет",["Ханойская башня","Задача Иосифа"]),num("n","n",4,1,8),btn("Сброс",(v,c)=>c.run()),btn("Шаг",(v,c)=>c.step()),btn("Авто ▶",(v,c)=>c.auto())],
+ render({mode,n}){return mode==="Ханойская башня"?hanoiReset(n):josReset(n*4)},anim:true},
+{controls:[num("n","n (1…5)",4,1,5)],
+ render({n}){const paths=[];(function g(c,u,d){if(u===n&&d===n)paths.push(c);if(u<n)g(c.concat(1),u+1,d);if(d<u)g(c.concat(-1),u,d+1)})([],0,0);
+  const cols=NARROW?4:7,cw=SW/cols,ch=NARROW?58:64,W=SW,H=Math.ceil(paths.length/cols)*ch+10;let s=`<svg viewBox="0 0 ${W} ${H}" class="chart">`;
+  paths.forEach((p,idx)=>{const ox=(idx%cols)*cw+10,oy=Math.floor(idx/cols)*ch+8;let h=0;const pts=[[ox,oy+44]];p.forEach(st=>{h+=st;pts.push([ox+pts.length*(cw-20)/(2*n),oy+44-h*40/n])});s+=`<line x1="${ox}" x2="${ox+cw-20}" y1="${oy+44}" y2="${oy+44}" stroke="var(--line)"/><path d="M${pts.map(q=>q.join(",")).join("L")}" fill="none" stroke="${gifPal(idx)}" stroke-width="2.5"/>`});
+  return{stage:s+"</svg>",notes:`Путей Дика для n=${n}: ${paths.length} = C_${n} = ${catalan(n)}\nC_0…C_12 = ${[...Array(13).keys()].map(catalan).join(", ")}\nC_{n+1} = Σ C_i·C_{n−i};  C_{n+1}/C_n → 4  (C_30/C_29 = ${(Number(catalan(30))/Number(catalan(29))).toFixed(4)})`}}},
+{controls:[num("m","кубиков",3,1,8),num("s","граней",6,2,12)],
+ render({m,s}){let p=[1n];const f=[0n,...Array(s).fill(1n)];for(let i=0;i<m;i++)p=convB(p,f);const v=p.slice(m);const mx=v.reduce((a,b)=>b>a?b:a,0n);
+  return{stage:svgBars(v.map(Number),[...Array(v.length).keys()].map(i=>i+m),`способов получить сумму (${m} куб., ${s} граней)`,v.indexOf(mx)),notes:`ПФ: (x + x² + … + x^${s})^${m}\nВсего исходов ${s}^${m} = ${big(s)**big(m)}; сумма коэффициентов = ${p.reduce((a,b)=>a+b,0n)}\nСамая частая сумма: ${v.indexOf(mx)+m}`}}},
+{},{},{},{},{},{},{}
+];
+const PRE={"1/(1−x)":n=>Array(n).fill(Z1),"1/(1−x)²":n=>[...Array(n).keys()].map(i=>q(i+1)),"1/(1−x)³":n=>[...Array(n).keys()].map(i=>q(comb(i+2,2))),"eˣ":n=>[...Array(n).keys()].map(i=>q(1,fact(i))),"(1+x)⁵":n=>[...Array(n).keys()].map(i=>q(comb(5,i))),
+ "1/(1−x−x²)":n=>ratSeries([Z1],[q(1),q(-1),q(-1)],n),"−ln(1−x)":n=>[Z0,...[...Array(n-1).keys()].map(i=>q(1,i+1))],
+ "sin x":n=>[...Array(n).keys()].map(i=>i%2?q((-1)**((i-1)/2),fact(i)):Z0),"cos x":n=>[...Array(n).keys()].map(i=>i%2?Z0:q((-1)**(i/2),fact(i)))};
+VIZ[7]={controls:[sel("f","f(x)",Object.keys(PRE)),sel("op","операция",["+","×","÷","f′","∫f"]),sel("g","g(x)",Object.keys(PRE).reverse()),num("n","членов",10,3,18)],
+ render({f,op,g,n}){const F=PRE[f](n),G=PRE[g](n);let r;if(op==="+")r=F.map((x,i)=>x.add(G[i]));else if(op==="×")r=sMul(F,G,n);else if(op==="÷"){if(G[0].z())return{stage:"",notes:"Деление невозможно: g(0)=0, обратного ряда нет."};r=sMul(F,sInv(G,n),n)}else if(op==="f′")r=F.slice(1).map((x,i)=>x.mul(q(i+1)));else r=[Z0,...F.slice(0,n-1).map((x,i)=>x.div(q(i+1)))];
+  return{stage:svgBars(r.map(x=>x.num()),r.map(String),`коэффициенты: f ${op} ${op==="×"||op==="+"||op==="÷"?"g":""}`),notes:`f = [${F.join(", ")}]\ng = [${G.join(", ")}]\nрезультат = [${r.join(", ")}]`}}};
+const SEQ={"Фибоначчи":["x/(1−x−x²)",[0,1],[1,-1,-1],n=>linRec([1,1],[0,1],n)],"2ⁿ":["1/(1−2x)",[1],[1,-2],n=>[...Array(n).keys()].map(i=>2n**big(i))],"n":["x/(1−x)²",[0,1],[1,-2,1],n=>[...Array(n).keys()].map(big)],
+ "n²":["x(1+x)/(1−x)³",[0,1,1],[1,-3,3,-1],n=>[...Array(n).keys()].map(i=>big(i*i))],"n·2ⁿ":["2x/(1−2x)²",[0,2],[1,-4,4],n=>[...Array(n).keys()].map(i=>big(i)*2n**big(i))],"Каталан":["(1−√(1−4x))/(2x)",null,null,n=>[...Array(n).keys()].map(catalan)]};
+VIZ[8]={controls:[sel("q","Последовательность",Object.keys(SEQ)),txt("P","свой P(x)","1,1",90),txt("Qs","свой Q(x)","1,-1,-1",110)],
+ render({q:nm,P,Qs}){const[gf,Pp,Qq,sq]=SEQ[nm],n=14,a=sq(n);let t=`${nm}: [${a}]\nA(x) = ${gf}\n`;
+  if(Pp){const r=ratSeries(Pp.map(x=>q(x)),Qq.map(x=>q(x)),n);t+=`P/Q разворачивается в [${r.join(", ")}] ${r.every((x,i)=>x.n===a[i]&&x.d===1n)?"✔":"✘"}\nРекуррентность: a_n = ${Qq.slice(1).map((c,i)=>`(${-c})·a_{n−${i+1}}`).join(" + ")}`}else t+="Нелинейный случай: A = 1 + x·A² ⇒ A = (1−√(1−4x))/(2x)";
+  const p2=parseInts(P),q2=parseInts(Qs);let extra="";if(q2.length&&q2[0]!==0){const r=ratSeries(p2.map(x=>q(x)),q2.map(x=>q(x)),16);extra=`\n\nСвой ряд P/Q: [${r.join(", ")}]\nРекуррента: a_n = ${q2.slice(1).map((c,i)=>`(${-c})·a_{n−${i+1}}`).join(" + ")||"—"}  при n ≥ ${Math.max(p2.length,q2.length-1)}`}else extra="\n\n(Q(0) должно быть ≠ 0)";
+  return{stage:svgLine(a,`a_n: ${nm}`),notes:t+extra}}};
+VIZ[9]={controls:[txt("p","части","1,2,5",100),num("n","n до",30,5,80),num("j","применено множителей",99,0,99)],
+ render({p,n,j}){const ps=parseInts(p).filter(x=>x>0);if(!ps.length)return{stage:"",notes:"Введите части"};j=Math.min(j,ps.length);let dp=[1n,...Array(n).fill(0n)];const steps=["исходно: 1, 0, 0, …"];
+  ps.slice(0,j).forEach(x=>{for(let i=x;i<=n;i++)dp[i]+=dp[i-x];steps.push(`× 1/(1−x^${x}): ${dp.slice(0,12).join(", ")}…`)});
+  return{stage:svgBars(dp.map(Number),[...Array(n+1).keys()],`разбиения n на части из {${ps.slice(0,j)}} (множителей: ${j}/${ps.length})`),notes:steps.join("\n")+`\n[x^${n}] = ${dp[n]}`}}};
+VIZ[10]={controls:[txt("c","c₁…c_d","1,2",100),txt("i","a₀…","0,1",100)],
+ render({c,i}){c=parseInts(c);i=parseInts(i);const d=c.length;if(!d||i.length<d)return{stage:"",notes:"нужны d коэффициентов и ≥ d начальных"};
+  const Qq=[q(1),...c.map(x=>q(-x))],Pp=sMul(Qq,i.slice(0,d).map(x=>q(x)),d),r=roots(c);let t=`Q(x) = [${Qq.join(", ")}]\nP(x) = Q·A mod x^${d} = [${Pp.join(", ")}]\nA(x) = P(x)/Q(x)\n`;const a=linRec(c,i,20);
+  try{let md=9;for(let x=0;x<r.length;x++)for(let y=x+1;y<r.length;y++)md=Math.min(md,cabs(csub(r[x],r[y])));if(md<1e-4)throw 0;
+   const A=solveC(r.map((_,row)=>r.map(z=>cpow(z,row))),i.slice(0,d).map(Number));const f=n=>A.reduce((s,aa,k)=>cadd(s,cmul(aa,cpow(r[k],n))),[0,0])[0];
+   t+=`a_n = ${A.map((aa,k)=>`${cfmt(aa)}·${cfmt(r[k],1)}^n`).join(" + ").replace(/\+ -/g,"− ")}\nмакс. ошибка формулы на 20 членах: ${Math.max(...a.map((x,n)=>Math.abs(f(n)-Number(x)))).toExponential(2)}`}catch(e){t+="Кратные корни: нужна форма (A + B·n)·r^n"}
+  return{stage:svgLine(a,"a_n"),notes:t}}};
+VIZ[11]={controls:[num("n","бусин",4,2,8),num("k","цветов",2,2,3),sel("g","Группа",["Повороты C_n","Повороты + отражения D_n"])],
+ render({n,k,g}){const G=groupPerms(g.startsWith("Повороты +")?"D":"C",n);const seen=new Set(),reps=[];let fix=G.map(()=>0);const tot=k**n;
+  for(let x=0;x<tot;x++){const col=[];let y=x;for(let i=0;i<n;i++){col.push(y%k);y=Math.floor(y/k)}
+   G.forEach((p,gi)=>{if(p.every((pi,i)=>col[pi]===col[i]))fix[gi]++});
+   const key=col.join("");if(seen.has(key))continue;let min=key;G.forEach(p=>{const kk=p.map((_,i)=>col[p[i]]).join("");seen.add(kk)});reps.push(col)}
+  const per=NARROW?5:11,cs=SW/per,cap=per*(NARROW?9:6),rg=cs*.3;let s=`<svg viewBox="0 0 ${per*cs} ${Math.ceil(Math.min(reps.length,cap)/per)*cs+6}" class="chart">`;
+  reps.slice(0,cap).forEach((col,idx)=>{const ox=(idx%per)*cs+cs/2,oy=Math.floor(idx/per)*cs+cs/2;s+=`<circle cx="${ox}" cy="${oy}" r="${rg}" fill="none" stroke="var(--line)"/>`;col.forEach((c,i)=>{const a=2*Math.PI*i/n-Math.PI/2;s+=`<circle cx="${ox+rg*Math.cos(a)}" cy="${oy+rg*Math.sin(a)}" r="${n>6?4.5:5.5}" fill="${gifPal(c)}"/>`})});
+  const sm=fix.reduce((a,b)=>a+b,0);return{stage:s+"</svg>",notes:`|G| = ${G.length};  Fix(g) по элементам: [${fix}]\nБернсайд: (1/${G.length})·${sm} = ${sm/G.length}   |   орбит найдено перебором: ${reps.length}${reps.length>cap?` (показаны первые ${cap})`:""}`}}};
+VIZ[12]={controls:[txt("p","перестановка","2 3 1 5 4 6",170),txt("r","вторая","2 1 3 4 5 6",170)],
+ render({p,r}){p=parseInts(p);r=parseInts(r);const n=p.length;if(!n||[...p].sort((a,b)=>a-b).some((x,i)=>x!==i+1))return{stage:"",notes:"Нужна перестановка чисел 1…n"};
+  const p0=p.map(x=>x-1),cs=cyclesOf(p0),R=SW/2-40,CY=R+44,pts=p0.map((_,i)=>[SW/2+R*Math.cos(2*Math.PI*i/n-Math.PI/2),CY+R*Math.sin(2*Math.PI*i/n-Math.PI/2)]);
+  let s=`<svg viewBox="0 0 ${SW} ${2*CY-44+8}" class="chart"><defs>${PAL.map((c,i)=>`<marker id="ar${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join("")}</defs>`;
+  cs.forEach((c,ci)=>c.forEach(i=>{const[x1,y1]=pts[i],[x2,y2]=pts[p0[i]],col=gifPal(ci);if(i===p0[i])s+=`<circle cx="${x1}" cy="${y1-24}" r="12" fill="none" stroke="${col}" stroke-width="2.5"/>`;else{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);s+=`<line x1="${x1+dx/L*17}" y1="${y1+dy/L*17}" x2="${x2-dx/L*19}" y2="${y2-dy/L*19}" stroke="${col}" stroke-width="2.5" marker-end="url(#ar${ci%8})"/>`}}));
+  pts.forEach(([x,y],i)=>s+=`<circle cx="${x}" cy="${y}" r="16" fill="var(--panel)" stroke="var(--ink)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" class="sv-t">${i+1}</text>`);
+  const ord=cs.reduce((a,c)=>lcm(a,c.length),1),inv=Array(n);p0.forEach((x,i)=>inv[x]=i+1);let t=`Циклы: ${cs.map(c=>"("+c.map(i=>i+1).join(" ")+")").join(" ")}\nПорядок = НОК(${cs.map(c=>c.length)}) = ${ord};  знак = ${(n-cs.length)%2?-1:1};  обратная: [${inv}]`;
+  if(r.length===n&&[...r].sort((a,b)=>a-b).every((x,i)=>x===i+1))t+=`\np∘q (сначала q): [${r.map(x=>p[x-1])}]\nq∘p (сначала p): [${p.map(x=>r[x-1])}]\nКоммутируют: ${JSON.stringify(r.map(x=>p[x-1]))===JSON.stringify(p.map(x=>r[x-1]))?"да":"нет"}`;
+  return{stage:s+"</svg>",notes:t}}};
+VIZ[13]={controls:[sel("g","Группа",["Ожерелья C_n","Браслеты D_n","Куб (грани)","Тетраэдр (вершины)"]),num("n","n",6,2,12),num("k","k цветов",3,1,8)],
+ render({g,n,k}){const o=cycleTypes({"Ожерелья C_n":"C","Браслеты D_n":"D"}[g]||(g.startsWith("Куб")?"cube":"tetra"),n);const two=polyaTwo(o);
+  const z=o.ct.slice().sort((a,b)=>a.t.length-b.t.length).map(x=>`${x.m}·${fmtCT(x.t)}`).join(" + ");
+  const desc=g.startsWith("Куб")?"\nЭлементы:\n"+CUBE.map(r=>`  ${r[1]} × ${r[0]}: ${fmtCT(r[2])}`).join("\n"):g.startsWith("Тетр")?"\nЭлементы:\n"+TETRA.map(r=>`  ${r[1]} × ${r[0]}: ${fmtCT(r[2])}`).join("\n"):"";
+  return{stage:svgBars(two.map(Number),two.map((_,i)=>i),"раскраски в 2 цвета по числу «красных» элементов"),notes:`|G| = ${o.g}\nZ = (1/${o.g})·( ${z} )\nk = ${k}: Z(k,…,k) = ${polyaCount(o,k)}\nВсего 2-цветных классов: ${two.reduce((a,b)=>a+b,0n)}${desc}`}}};
+// анимации
+let HS=null,JS_=null,TIMER=null;
+function hanoiReset(n){const mv=[];(function go(k,a,b,c){if(k){go(k-1,a,c,b);mv.push([a,b]);go(k-1,c,b,a)}})(n,0,2,1);HS={n,mv,i:0,pegs:[[...Array(n).keys()].map(i=>n-i),[],[]]};JS_=null;return hanoiDraw()}
+function hanoiDraw(){const{n,mv,i,pegs}=HS,W=SW,H=SH,sp=W/3,dh=Math.min(22,170/n),base=H-40;let s=`<div class="cap">ход ${i} из ${mv.length} = 2^${n} − 1</div><svg viewBox="0 0 ${W} ${H}" class="chart">`;
+ for(let p=0;p<3;p++){const x=sp*(p+.5);s+=`<rect x="${x-3}" y="${base-dh*n-14}" width="6" height="${dh*n+14}" rx="3" fill="var(--muted)"/><rect x="${x-sp*.46}" y="${base}" width="${sp*.92}" height="6" rx="3" fill="var(--muted)"/>`;pegs[p].forEach((d,j)=>{const w=10+(d/n)*(sp*.88-10);s+=`<rect x="${x-w/2}" y="${base-(j+1)*dh}" width="${w}" height="${dh-2}" rx="5" fill="${gifPal(d-1)}"/>`})}
+ return{stage:s+"</svg>",notes:"T(n) = 2·T(n−1) + 1  ⇒  T(n) = 2ⁿ − 1.\nПереносим n−1 дисков на запасной стержень, самый большой — на цель, затем n−1 сверху."}}
+function hanoiStep(){if(!HS||HS.i>=HS.mv.length)return false;const[a,b]=HS.mv[HS.i++];HS.pegs[b].push(HS.pegs[a].pop());return true}
+function josReset(n){const alive=[...Array(n).keys()].map(x=>x+1),order=[];let idx=0;while(alive.length>1){idx=(idx+1)%alive.length;order.push(alive.splice(idx,1)[0]);idx%=alive.length}
+ JS_={n,order,k:0,gone:new Set(),win:alive[0]};HS=null;return josDraw()}
+function josDraw(){const{n,gone,win,k,order}=JS_,W=SW,R=W/2-26,H=2*R+56;let s=`<div class="cap">Иосиф, n=${n}: убрано ${k} из ${order.length}</div><svg viewBox="0 0 ${W} ${H}" class="chart">`;const nr=n>24?7:n>16?10:14;
+ for(let p=1;p<=n;p++){const a=2*Math.PI*(p-1)/n-Math.PI/2,x=W/2+R*Math.cos(a),y=H/2+R*Math.sin(a),dead=gone.has(p);s+=`<circle cx="${x}" cy="${y}" r="${nr}" fill="${dead?"var(--line)":(k===order.length&&p===win?"var(--accent2)":"var(--ok)")}"/>${n<=24?`<text x="${x}" y="${y+4}" text-anchor="middle" class="sv-t" style="font-size:${nr>12?11:9}px;fill:#fff">${p}</text>`:""}`}
+ return{stage:s+"</svg>",notes:`Убираем каждого второго. Остаётся ${win}.\nn = 2^m + l  ⇒  J(n) = 2l + 1 = ${josephus(n)}`}}
+function josStep(){if(!JS_||JS_.k>=JS_.order.length)return false;JS_.gone.add(JS_.order[JS_.k++]);return true}
+
+// ───────── Задачи ─────────
+const P=(q,a,e)=>({q,a:big(a),e});
+const GEN=[
+()=>{const t=ri(0,3);if(t===0){const n=ri(6,13),k=ri(2,5);return P(`Сколькими способами можно выбрать ${k} элементов из ${n} (порядок не важен)?`,comb(n,k),`C(${n},${k}) = ${n}!/(${k}!·${n-k}!) = ${comb(n,k)}`)}
+ if(t===1){const w=pick(["КОМБИНАТОРИКА","МАТЕМАТИКА","ПАРАБОЛА","МИССИСИПИ","АБРАКАДАБРА"]),c={};[...w].forEach(x=>c[x]=(c[x]||0)+1);let r=fact(w.length);Object.values(c).forEach(v=>r/=fact(v));return P(`Сколько различных слов получится перестановкой букв слова «${w}»?`,r,`${w.length}!/∏(кратности!) , кратности ${JSON.stringify(c)} → ${r}`)}
+ if(t===2){const n=ri(5,12),k=ri(2,5);return P(`Сколько целых неотрицательных решений у уравнения x₁+…+x${k} = ${n}?`,comb(n+k-1,k-1),`C(${n}+${k}−1,${k}−1) = ${comb(n+k-1,k-1)}`)}
+ const n=ri(6,10),k=ri(2,4);return P(`Чему равно число размещений без повторений A(${n},${k})?`,fact(n)/fact(n-k),`n!/(n−k)! = ${fact(n)/fact(n-k)}`)},
+()=>{const t=ri(0,2);if(t===0){const N=ri(60,300),ps=sample([2,3,5,7],3);let r=0;for(let i=1;i<=N;i++)if(ps.every(p=>i%p))r++;return P(`Сколько чисел от 1 до ${N} не делятся ни на ${ps[0]}, ни на ${ps[1]}, ни на ${ps[2]}?`,r,`N − Σ⌊N/p⌋ + Σ⌊N/pq⌋ − ⌊N/pqr⌋ = ${r}`)}
+ if(t===1){const n=ri(4,8);return P(`Сколько беспорядков (перестановок без неподвижных точек) у ${n} элементов?`,derang(n),`D_n = n!·Σ(−1)^k/k! = ${derang(n)}`)}
+ const n=pick([12,15,18,20,24,30,36,42]);return P(`Найдите φ(${n}) — функцию Эйлера.`,phi(n),`φ(n) = n·∏(1−1/p) = ${phi(n)}`)},
+()=>{if(Math.random()<.6){const n=ri(4,7),k=ri(2,n-1);return P(`x^${n} = Σ S(n,k)·x^(k) по убывающим факториалам. Найдите S(${n},${k}).`,st2(n,k),"S(n,k) = k·S(n−1,k) + S(n−1,k−1)")}
+ const n=ri(3,5),a=[...Array(n+1)].map(()=>ri(0,4));let b=0n;a.forEach((x,k)=>b+=big((n-k)%2?-1:1)*comb(n,k)*big(x));return P(`Для a = [${a}] вычислите b_${n} = Σ (−1)^(n−k)·C(n,k)·a_k.`,b,"подстановка в формулу биномиального обращения")},
+()=>{const p=ri(1,3),qq=ri(1,3),a0=ri(0,2),a1=ri(1,3),N=ri(6,9),a=linRec([p,qq],[a0,a1],N+1);return P(`a_n = ${p}·a_{n−1} + ${qq}·a_{n−2}, a₀=${a0}, a₁=${a1}. Найдите a_${N}.`,a[N],`Члены: ${a}`)},
+()=>{const t=ri(0,2);if(t===0){const n=ri(4,10);return P(`Ханойская башня из ${n} дисков: минимальное число ходов?`,2n**big(n)-1n,"T_n = 2T_{n−1} + 1 ⇒ 2ⁿ − 1")}
+ if(t===1){const n=ri(4,12);return P(`На сколько частей делят плоскость ${n} прямых общего положения?`,n*(n+1)/2+1,"L_n = L_{n−1} + n ⇒ n(n+1)/2 + 1")}
+ const n=ri(7,41);return P(`Задача Иосифа (убираем каждого 2-го), n=${n}. Номер оставшегося?`,josephus(n),"n = 2^m + l ⇒ J = 2l + 1")},
+()=>{const t=ri(0,2),n=ri(3,9);return P([`Сколько правильных скобочных последовательностей из ${n} пар скобок?`,`Сколькими способами выпуклый ${n+2}-угольник разбивается диагоналями на треугольники?`,`Сколько путей Дика длины ${2*n}?`][t],catalan(n),`C_n = C(2n,n)/(n+1) = ${catalan(n)}; C_{n+1} = Σ C_i·C_{n−i}`)},
+()=>{if(Math.random()<.6){const m=ri(2,4),s=pick([4,6]),t=ri(m,m*s);let p=[1n];for(let i=0;i<m;i++)p=convB(p,[0n,...Array(s).fill(1n)]);return P(`Сколькими способами на ${m} кубиках с гранями 1…${s} выпадет сумма ${t}?`,p[t],"коэффициент при x^t в (x+…+x^s)^m")}
+ const n=ri(6,12),m=ri(3,5);let c=0;for(let a=0;a<=m;a++)for(let b=0;b<=m;b++){const d=n-a-b;if(d>=0&&d<=m)c++}return P(`Сколько решений у x₁+x₂+x₃ = ${n}, если 0 ≤ xᵢ ≤ ${m}?`,c,"[xⁿ] (1+x+…+x^m)³")},
+()=>{if(Math.random()<.5){const k=ri(2,5),n=ri(3,9);return P(`Коэффициент при x^${n} в разложении 1/(1−x)^${k}?`,comb(n+k-1,k-1),"C(n+k−1,k−1)")}
+ const a=ri(2,6),n=ri(3,9);let s=0n;for(let i=0;i<=n;i++)s+=comb(a,i);return P(`Коэффициент при x^${n} в (1+x)^${a}/(1−x)?`,s,"умножение на 1/(1−x) = частичные суммы коэффициентов")},
+()=>{const a=ri(1,3),b=ri(2,4),c=ri(0,3),n=ri(4,8),r=ratSeries([q(1),q(c)],[q(1),q(-(a+b)),q(a*b)],n+1);return P(`Найдите [x^${n}] функции (1+${c}x) / ((1−${a}x)(1−${b}x)).`,r[n].n,`ряд: ${r.join(", ")}`)},
+()=>{const parts=sample([1,2,3,5,10],3).sort((x,y)=>x-y),n=ri(10,24),dp=[1n,...Array(n).fill(0n)];parts.forEach(p=>{for(let i=p;i<=n;i++)dp[i]+=dp[i-p]});return P(`Сколькими способами число ${n} раскладывается в сумму слагаемых из {${parts}} (порядок не важен)?`,dp[n],"[xⁿ] ∏ 1/(1−x^p)")},
+()=>{const[r1,r2]=sample([1,2,3,4,-1,-2],2),a0=1,a1=ri(2,4),N=ri(5,8),c=[r1+r2,-r1*r2],a=linRec(c,[a0,a1],N+1);
+ if(Math.random()<.5)return P(`Корни характеристического уравнения: ${r1} и ${r2}; a₀=${a0}, a₁=${a1}. Найдите a_${N}.`,a[N],`a_n = ${c[0]}a_{n−1} + (${c[1]})a_{n−2}: ${a}`);
+ return P(`a_n = ${c[0]}·a_{n−1} + (${c[1]})·a_{n−2}, a₀=${a0}, a₁=${a1}. В ПФ P(x)/Q(x) найдите коэффициент при x в числителе P(x).`,a1-c[0]*a0,"P = Q·A mod x²: p₁ = a₁ − c₁·a₀")},
+()=>{const n=ri(4,8),k=ri(2,4);if(Math.random()<.5){let s=0;for(let j=0;j<n;j++)s+=k**gcd(j,n);return P(`Ожерелья из ${n} бусин, ${k} цветов, только повороты. Сколько различных?`,s/n,"Бернсайд: (1/n)·Σ k^gcd(j,n)")}
+ const j=ri(1,n-1);return P(`Поворот кольца из ${n} бусин на ${j} позиций. Сколько из ${k}^${n} раскрасок он оставляет неподвижными?`,k**gcd(j,n),"циклов gcd(j,n) ⇒ k^gcd")},
+()=>{const n=ri(6,9),p=shuffle([...Array(n).keys()]),cs=cyclesOf(p),t=ri(0,2),s=p.map(x=>x+1).join(" "),cy=cs.map(c=>"("+c.map(i=>i+1).join(" ")+")").join("");
+ if(t===0)return P(`Порядок перестановки (одна строка) [${s}]?`,cs.reduce((a,c)=>lcm(a,c.length),1),`циклы ${cy}; порядок = НОК длин`);
+ if(t===1)return P(`Сколько циклов (с неподвижными точками) у перестановки [${s}]?`,cs.length,`циклы ${cy}`);
+ return P(`Знак перестановки [${s}] (введите 1 или −1)?`,(n-cs.length)%2?-1:1,"sgn = (−1)^(n − число циклов)")},
+()=>{const t=ri(0,3),k=ri(2,4);if(t===0)return P(`Вершины квадрата красим в ${k} цветов, группа — повороты. Сколько классов?`,polyaCount(cycleTypes("C",4),k),"(k⁴ + k² + 2k)/4");
+ if(t===1){const n=ri(5,8);return P(`Браслеты: ${n} бусин, ${k} цветов (повороты и отражения). Сколько различных?`,polyaCount(cycleTypes("D",n),k),"цикловой индекс D_n");}
+ if(t===2)return P(`Вершины тетраэдра красим в ${k} цветов (вращения). Сколько раскрасок?`,polyaCount(cycleTypes("tetra"),k),"(k⁴ + 11k²)/12");
+ return P(`Грани куба красим в ${k} цветов (вращения). Сколько раскрасок?`,polyaCount(cycleTypes("cube"),k),"(k⁶ + 3k⁴ + 12k³ + 8k²)/24")}];
+
+// ───────── Теория ─────────
+const T=(name,idea,formulas,traps,check)=>({name,idea,formulas,traps,check});
+const THEORY=[
+T("Основы комбинаторики","Сначала решите, важен ли порядок и можно ли повторять элементы — это определяет формулу.",["Правило суммы («или») и произведения («и»)","A(n,k) = n!/(n−k)!  ·  с повторениями nᵏ","P(n) = n!  ·  с повторениями n!/(n₁!·…·n_m!)","C(n,k) = n!/(k!(n−k)!)  ·  с повторениями C(n+k−1,k)","C(n,k) = C(n−1,k−1) + C(n−1,k);  ΣC(n,k) = 2ⁿ","Решений x₁+…+x_k = n в целых ≥ 0: C(n+k−1,k−1)"],["Путать размещения и сочетания (важен ли порядок?)","Забывать делить на кратности при перестановках с повторениями"],["Различаю 5 схем выбора","Вывожу формулу сочетаний с повторениями (шары и перегородки)","Знаю связь с треугольником Паскаля"]),
+T("Формула включений-исключений","Считаем объединение, добавляя и вычитая пересечения со знаками, чередующимися по размеру пересечения.",["|A₁∪…∪A_n| = Σ|Aᵢ| − Σ|Aᵢ∩Aⱼ| + Σ|Aᵢ∩Aⱼ∩A_l| − …","Ни одного свойства: N − |∪Aᵢ|","Беспорядки: D_n = n!·Σ_{k=0..n} (−1)ᵏ/k! ≈ n!/e","φ(n) = n·∏(1 − 1/p)","Сюръекции n→m: Σ(−1)ᵏ C(m,k)(m−k)ⁿ = m!·S(n,m)"],["Неверный знак у пересечений нечётного/чётного размера","Забыть, что |A∩B| считается по НОК, а не по произведению, если числа не взаимно просты"],["Записываю формулу для 3 и 4 множеств","Вывожу формулу беспорядков","Считаю φ(n) через включения-исключения"]),
+T("Пространства многочленов, обращения","Многочлены степени ≤ n — линейное пространство; базисы xⁿ и убывающие факториалы связаны числами Стирлинга.",["x^(k) = x(x−1)…(x−k+1)","xⁿ = Σ S(n,k)·x^(k)   (2-го рода);  x^(n) = Σ s(n,k)·xᵏ (1-го рода)","S(n,k) = k·S(n−1,k) + S(n−1,k−1)","b_n = ΣC(n,k)a_k  ⇔  a_n = Σ(−1)^(n−k) C(n,k) b_k","Δf(x) = f(x+1) − f(x);  Δx^(k) = k·x^(k−1)"],["Перепутать убывающий и возрастающий факториалы","Потерять знак (−1)^(n−k) при обращении"],["Строю матрицу переходов между базисами","Знаю биномиальное обращение","Считаю S(n,k) по рекурренте"]),
+T("Линейные рекуррентные последовательности","Решения a_n = c₁a_{n−1}+…+c_d a_{n−d} образуют d-мерное пространство, базис задают корни характеристического многочлена.",["Характеристический многочлен: x^d − c₁x^(d−1) − … − c_d","Простые корни: a_n = ΣAᵢ·rᵢⁿ","Корень r кратности m: (A₀ + A₁n + … + A_{m−1}n^(m−1))·rⁿ","Фибоначчи: r = (1 ± √5)/2, a_n = (φⁿ − ψⁿ)/√5"],["Неверно составить характеристическое уравнение (знаки!)","Забыть домножение на n при кратном корне"],["Составляю характеристическое уравнение","Нахожу A_i по начальным условиям","Обрабатываю кратные корни"]),
+T("Рекуррентные соотношения: основы","Выразите объект размера n через меньшие и задайте начальные условия.",["Ханой: Tₙ = 2T_{n−1} + 1 ⇒ 2ⁿ − 1","Прямые на плоскости: Lₙ = L_{n−1} + n ⇒ n(n+1)/2 + 1","Иосиф (k=2): n = 2ᵐ + l ⇒ J(n) = 2l + 1","Методы: итерации, угадать и доказать по индукции"],["Неверные начальные условия","Забыть доказать угаданную формулу индукцией"],["Составляю рекуррентное соотношение по условию","Решаю методом итераций","Решаю задачу Иосифа"]),
+T("Нелинейные рекуррентные соотношения","Свёрточная рекурренточная связь порождает числа Каталана; решается через производящую функцию.",["C₀ = 1, C_{n+1} = Σ_{i=0..n} Cᵢ·C_{n−i}","Cₙ = C(2n,n)/(n+1)","C(x) = 1 + x·C(x)² ⇒ C(x) = (1 − √(1−4x))/(2x)","Считают: скобки, триангуляции (n+2)-угольника, пути Дика, бинарные деревья"],["Смещение индекса (n или n+1 пар)","Путать числа Каталана с центральными биномиальными C(2n,n)"],["Вывожу рекурренту для скобочных последовательностей","Получаю ПФ Каталана","Знаю 5 интерпретаций Cₙ"]),
+T("Производящие функции","Кодируем последовательность степенным рядом: произведение функций соответствует независимому выбору.",["A(x) = Σ aₙxⁿ","Произведение ПФ = свёртка cₙ = Σ aᵢ·b_{n−i}","Кубики: (x + … + xˢ)ᵐ","Ограничение 0 ≤ xᵢ ≤ m: 1 + x + … + xᵐ = (1 − x^(m+1))/(1 − x)"],["Забыть ограничения на степени в множителе","Ошибиться в сдвиге степеней"],["Строю ПФ по условию задачи","Достаю коэффициент","Решаю задачу о кубиках"]),
+T("Формальные степенные ряды","Ряды рассматриваются алгебраически, без сходимости; обратимы те, у кого f(0) ≠ 0.",["Сумма, произведение, 1/f при f(0) ≠ 0, производная, интеграл, композиция f(g(x)) при g(0) = 0","1/(1−x) = Σxⁿ;  1/(1−x)ᵏ = ΣC(n+k−1,k−1)xⁿ","(1+x)ᵃ = ΣC(a,n)xⁿ;  eˣ = Σxⁿ/n!;  −ln(1−x) = Σxⁿ/n","Умножение на 1/(1−x) = частичные суммы"],["Делить на ряд с нулевым свободным членом","Забыть множитель n! или n в производной/интеграле"],["Нахожу обратный ряд","Дифференцирую и интегрирую ряды","Знаю базовые разложения"]),
+T("Получение производящих функций","Из рекурренты получаем уравнение на A(x): умножаем на xⁿ и суммируем.",["P(x)/Q(x) ⇒ рекуррента с коэффициентами из Q","1/((1−ax)(1−bx)) ⇒ (a^(n+1) − b^(n+1))/(a − b)","x·A(x) ↔ a_{n−1};  A′(x) ↔ (n+1)a_{n+1};  A/(1−x) ↔ частичные суммы"],["Ошибиться в границах суммирования","Не учесть начальные члены"],["Из рекурренты получаю уравнение на A(x)","Раскладываю на простые дроби","Читаю рекурренту по P/Q"]),
+T("Задачи методом производящих функций","Каждому типу объектов — свой множитель, затем перемножаем и берём коэффициент.",["Разбиения на части из S: ∏_{s∈S} 1/(1−xˢ)","Различные части: ∏(1 + xᵏ)","Нечётные части: ∏1/(1−x^(2k−1)) — теорема Эйлера","Размен монет — то же самое"],["Путать порядок слагаемых (композиции и разбиения)","Бесконечные произведения обрезают по степени n"],["Строю ПФ для задачи размена","Доказываю равенство чисел разбиений","Перемножаю ряды до нужной степени"]),
+T("Решение линейных рекуррент методом ПФ","Находим P(x), Q(x), раскладываем на простые дроби — получаем явную формулу.",["A(x) = P(x)/Q(x),  Q(x) = 1 − c₁x − … − c_dx^d","P(x) = Q(x)·A(x) mod x^d","1/(1 − rx) ⇒ rⁿ","Корни Q(x) обратны корням характеристического многочлена"],["Степень P(x) должна быть меньше d","Перепутать корни Q и характеристического многочлена"],["Строю P и Q по рекурренте","Раскладываю на дроби","Проверяю формулу на первых членах"]),
+T("Теория Пойа: группы и лемма Бернсайда","Лемма Бернсайда считает число орбит через неподвижные точки элементов группы.",["Число орбит = (1/|G|)·Σ_{g∈G} |Fix(g)|","Ожерелья (повороты): (1/n)·Σ k^gcd(j,n)","|C_n| = n, |D_n| = 2n","Fix(g) = k^(число циклов g)"],["Забыть тождественный элемент","Неверно определить группу симметрий (поворот vs отражение)"],["Формулирую лемму Бернсайда","Считаю ожерелья","Считаю Fix(g) через циклы"]),
+T("Группы подстановок","Подстановка раскладывается в независимые циклы; из них читаются порядок и знак.",["Порядок = НОК длин циклов","sgn = (−1)^(n − число циклов)","|S_n| = n!, |A_n| = n!/2","Композиция не коммутативна"],["Неверный порядок композиции","Не учитывать неподвижные точки как циклы длины 1"],["Раскладываю подстановку в циклы","Нахожу порядок, знак, обратную","Умножаю подстановки"]),
+T("Теорема Пойа (упрощённая)","Цикловой индекс группы кодирует всё, что нужно для подсчёта раскрасок.",["Z(G) = (1/|G|)·Σ_g x₁^c₁(g)·x₂^c₂(g)·…","Число раскрасок в k цветов: Z(k,…,k)","Учёт цветов: x_l → rˡ + bˡ + …","Куб (грани): (k⁶ + 3k⁴ + 12k³ + 8k²)/24;  тетраэдр (вершины): (k⁴ + 11k²)/12"],["Неверно посчитать циклы для вращений куба","Забыть про отражения в браслетах"],["Строю цикловой индекс","Подставляю k","Получаю ПФ по числу цветов"])
+];
+const NAMES=THEORY.map(t=>t.name);
+
+/*UI*/
+const LS="comb_trainer_v2";let prog={};try{prog=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){}
+const S=i=>prog[i]||(prog[i]={a:0,c:0,s:0,chk:[]});const save=()=>{try{localStorage.setItem(LS,JSON.stringify(prog))}catch(e){}};
+let cur=0,tab=0,ex=null,curQ=null;
+const $=s=>document.querySelector(s);
+function clearTimer(){if(TIMER){clearInterval(TIMER);TIMER=null}}
+function renderList(){let done=0;$("#list").innerHTML=NAMES.map((nm,i)=>{const s=S(i);if(s.s>=5)done++;return`<button class="topic ${i===cur?"on":""} ${s.s>=5?"done":""}" data-i="${i}"><span class="n">${s.s>=5?"✓":i+1}</span><span class="t">${nm}</span><span class="pips">${[0,1,2,3,4].map(j=>`<b class="${j<s.s?"f":""}"></b>`).join("")}</span></button>`}).join("");
+ $("#totbar").style.width=done/14*100+"%";$("#totlbl").textContent=`Освоено тем: ${done} из 14`;$("#tcount").textContent=`Тема ${cur+1} из 14 · освоено ${done}`;
+ document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()})}
+function render(){clearTimer();renderList();$("#title").textContent=`${cur+1}. ${NAMES[cur]}`;
+ $("#tabs").innerHTML=["Теория","Визуализация","Тренажёр","Экзамен"].map((t,i)=>`<button class="${i===tab?"on":""}" data-t="${i}">${t}</button>`).join("");
+ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=+b.dataset.t;render()});
+ [theoryView,vizView,trainView,examView][tab]()}
+function theoryView(){const t=THEORY[cur],s=S(cur);$("#view").innerHTML=`<div class="card"><h3>Суть</h3><div class="idea">${t.idea}</div></div>
+ <div class="card"><h3>Формулы</h3>${t.formulas.map(f=>`<div class="formula">${f}</div>`).join("")}</div>
+ <div class="card"><h3>Типичные ошибки</h3>${t.traps.map(f=>`<div class="formula trap">${f}</div>`).join("")}</div>
+ <div class="card"><h3>Самопроверка</h3><ul class="chk">${t.check.map((c,i)=>`<li><label><input type="checkbox" data-i="${i}" ${s.chk[i]?"checked":""}>${c}</label></li>`).join("")}</ul></div>`;
+ document.querySelectorAll(".chk input").forEach(c=>c.onchange=()=>{S(cur).chk[+c.dataset.i]=c.checked;save()})}
+function makeViz(root,spec){root.innerHTML=`<div class="card"><div class="controls"></div><div class="stage"></div><div class="notes"></div></div>`;const cb=root.querySelector(".controls"),stage=root.querySelector(".stage"),notes=root.querySelector(".notes");
+ const ctx={run:null,step:null,auto:null};
+ spec.controls.forEach((c,i)=>{if(c.type==="btn"){const b=document.createElement("button");b.className="b"+(c.ghost?" ghost":"");b.textContent=c.label;b.onclick=()=>c.on(vals(),ctx);cb.appendChild(b);return}
+  const l=document.createElement("label");l.textContent=c.label;let e;if(c.type==="select"){e=document.createElement("select");c.options.forEach(o=>{const op=document.createElement("option");op.textContent=o;e.appendChild(op)})}else{e=document.createElement("input");e.type=c.type==="num"?"number":"text";if(c.type==="num"){e.min=c.min;e.max=c.max}else if(c.w)e.style.width=c.w+"px"}
+  e.value=c.value;e.id="v_"+c.id;e.addEventListener(c.type==="select"?"change":"input",()=>ctx.run());l.appendChild(e);cb.appendChild(l)});
+ function vals(){const o={};spec.controls.forEach(c=>{if(c.type==="btn")return;const e=root.querySelector("#v_"+c.id);if(c.type==="num"){let v=parseInt(e.value);if(!Number.isFinite(v))v=c.value;o[c.id]=Math.max(c.min,Math.min(c.max,v))}else o[c.id]=e.value});return o}
+ const show=r=>{stage.innerHTML=r.stage||"";notes.textContent=r.notes||""};
+ ctx.run=()=>{clearTimer();let r;try{r=spec.render(vals())}catch(e){r={notes:"Ошибка: "+e.message}}show(r)};
+ if(spec.anim){const draw=()=>{const r=HS?hanoiDraw():josDraw();show(r)};ctx.step=()=>{if(HS?hanoiStep():josStep())draw()};ctx.auto=()=>{clearTimer();TIMER=setInterval(()=>{if(HS?hanoiStep():josStep())draw();else clearTimer()},HS?350:220)}}
+ ctx.run()}
+function vizView(){makeViz($("#view"),VIZ[cur])}
+function norm(s){return s.trim().replace(/[−–]/g,"-")}
+function newQ(){curQ=GEN[cur]()}
+function trainView(){if(!curQ||curQ.t!==cur){newQ();curQ.t=cur}const s=S(cur);
+ $("#view").innerHTML=`<div class="card"><div class="q" id="qq"></div><div class="row"><input id="ans" inputmode="numeric" placeholder="целое число" autocomplete="off"><button class="b" id="chk">Проверить</button><button class="b ghost" id="sol">Решение</button><button class="b ghost" id="nxt">Другая задача</button></div><div class="fb" id="fb"></div>
+ <div class="bigpips" id="bp"></div><div class="stat"><span id="st1"></span><span id="st2"></span></div></div>`;
+ const upd=()=>{const s=S(cur);$("#bp").innerHTML=[0,1,2,3,4].map(j=>`<b class="${j<s.s?"f":""}"></b>`).join("");$("#st1").textContent=`Серия: ${s.s}/5`+(s.s>=5?" — тема освоена ✓":"");$("#st2").textContent=`Верно ${s.c} из ${s.a}`};
+ $("#qq").textContent=curQ.q;upd();const a=$("#ans");a.focus();
+ const check=()=>{const v=norm(a.value);if(!/^-?\d+$/.test(v)){$("#fb").className="fb bad";$("#fb").textContent="Введите целое число";return}const s=S(cur);s.a++;
+  if(big(v)===curQ.a){s.c++;s.s++;$("#fb").className="fb ok";$("#fb").textContent="✔ Верно!";save();upd();renderList();setTimeout(()=>{if(tab===2){newQ();curQ.t=cur;trainView()}},900)}
+  else{s.s=0;$("#fb").className="fb bad";$("#fb").textContent="✘ Неверно — подумайте ещё или откройте решение.";save();upd();renderList()}};
+ $("#chk").onclick=check;a.onkeydown=e=>{if(e.key==="Enter")check()};$("#sol").onclick=()=>{$("#fb").className="fb";$("#fb").innerHTML=`Ответ: ${curQ.a}<div class="sol">${esc(curQ.e)}</div>`};$("#nxt").onclick=()=>{newQ();curQ.t=cur;trainView()}}
+function examView(){if(!ex){$("#view").innerHTML=`<div class="card"><h3>Экзамен</h3><p>По одной задаче из каждой темы (14) и ещё по одной из четырёх самых слабых. Без подсказок; в конце — разбор по темам.</p><button class="b" id="go">Начать</button></div>`;
+  $("#go").onclick=()=>{const weak=[...Array(14).keys()].sort((a,b)=>S(a).s-S(b).s).slice(0,4);const ids=shuffle([...Array(14).keys(),...weak]);ex={list:ids.map(t=>({t,p:GEN[t]()})),i:0,res:[]};examView()};return}
+ if(ex.i>=ex.list.length){const by={};ex.res.forEach(r=>{by[r.t]=by[r.t]||[0,0];by[r.t][1]++;if(r.ok)by[r.t][0]++});const ok=ex.res.filter(r=>r.ok).length;
+  $("#view").innerHTML=`<div class="card"><h3>Результат: ${ok} из ${ex.list.length} (${Math.round(ok/ex.list.length*100)}%)</h3><table class="res">${Object.keys(by).sort((a,b)=>a-b).map(t=>{const[g,n]=by[t];return`<tr><td>${+t+1}. ${NAMES[t]}</td><td>${g}/${n}</td><td><span class="pill ${g===n?"g":"r"}">${g===n?"ок":"повторить"}</span></td></tr>`}).join("")}</table><p><button class="b" id="again">Пройти снова</button></p></div>`;$("#again").onclick=()=>{ex=null;examView()};return}
+ const it=ex.list[ex.i];$("#view").innerHTML=`<div class="card"><div class="sub">Задача ${ex.i+1} из ${ex.list.length} · ${NAMES[it.t]}</div><div class="q">${esc(it.p.q)}</div><div class="row"><input id="ea" inputmode="numeric" autocomplete="off"><button class="b" id="eok">Ответить</button></div><div class="fb" id="efb"></div></div>`;
+ const e=$("#ea");e.focus();let done=false;const go=()=>{if(done)return;const v=norm(e.value);if(!/^-?\d+$/.test(v)){return}done=true;const ok=big(v)===it.p.a;ex.res.push({t:it.t,ok});if(!ok){S(it.t).s=0;save();renderList()}
+  $("#efb").className="fb "+(ok?"ok":"bad");$("#efb").innerHTML=ok?"✔ Верно":`✘ Верный ответ: ${it.p.a}<div class="sol">${esc(it.p.e)}</div>`;$("#eok").textContent="Дальше →";$("#eok").onclick=()=>{ex.i++;examView()};e.onkeydown=ev=>{if(ev.key==="Enter"){ex.i++;examView()}}};
+ $("#eok").onclick=go;e.onkeydown=ev=>{if(ev.key==="Enter")go()}}
+$("#theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="dark"?"light":"dark"};
+$("#reset").onclick=()=>{if(confirm("Сбросить весь прогресс?")){prog={};save();ex=null;render()}};
+render();
+let _rt;addEventListener("resize",()=>{clearTimeout(_rt);_rt=setTimeout(()=>{const o=SW;setSize();if(o!==SW)render()},200)});
+
+(function(){const dr=$("#drawer"),bd=document.createElement("div");bd.className="backdrop";document.body.appendChild(bd);
+ const open=v=>{dr.classList.toggle("open",v);bd.classList.toggle("open",v)};
+ $("#menu").onclick=()=>open(!dr.classList.contains("open"));bd.onclick=()=>open(false);$("#list").addEventListener("click",()=>{open(false);scrollTo(0,0)});
+ $("#prev").onclick=()=>{cur=(cur+13)%14;render();scrollTo(0,0)};$("#next").onclick=()=>{cur=(cur+1)%14;render();scrollTo(0,0)};
+ const keypad=(inp,okId)=>{if(!NARROW||!inp)return;inp.readOnly=true;inp.setAttribute("inputmode","none");const kp=document.createElement("div");kp.className="kp";
+  ["1","2","3","4","5","6","7","8","9","−","0","⌫"].forEach(k=>{const b=document.createElement("button");b.textContent=k;if(k==="⌫")b.className="del";
+   b.onclick=()=>{if(k==="⌫")inp.value=inp.value.slice(0,-1);else if(k==="−")inp.value=/^[-−]/.test(inp.value)?inp.value.slice(1):"−"+inp.value;else inp.value+=k;if(navigator.vibrate)navigator.vibrate(8)};kp.appendChild(b)});
+  const go=document.createElement("button");go.textContent="Ответить ✓";go.className="go";go.style.gridColumn="1 / 4";go.onclick=()=>{const t=document.getElementById(okId);if(t)t.click()};kp.appendChild(go);inp.closest(".card").appendChild(kp)};
+ const vib=id=>{const fb=document.getElementById(id);if(!fb||!navigator.vibrate)return;new MutationObserver(()=>{if(fb.classList.contains("ok"))navigator.vibrate(35);else if(fb.classList.contains("bad"))navigator.vibrate([60,40,60])}).observe(fb,{attributes:true,attributeFilter:["class"]})};
+ const t0=trainView;trainView=function(){t0();keypad($("#ans"),"chk");vib("fb")};const e0=examView;examView=function(){e0();keypad($("#ea"),"eok");vib("efb")};
+ let sx=0,sy=0,ok=false;const v=$("#view");v.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=NARROW&&!e.target.closest(".stage,.notes,table,input")},{passive:true});
+ v.addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>90&&Math.abs(dy)<50){tab=Math.max(0,Math.min(3,tab+(dx<0?1:-1)));render()}},{passive:true});
+ try{if(location.protocol.startsWith("http")){const icon="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#4f7cff'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='Georgia'>C(n)</text></svg>");
+  const m={name:"Комбинаторика",short_name:"Комбинаторика",start_url:location.href,display:"standalone",background_color:"#0e121b",theme_color:"#4f7cff",icons:[{src:icon,sizes:"any",type:"image/svg+xml"}]};const l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));document.head.appendChild(l)}}catch(e){}
+ render()})();
+</script>
+</body>
+</html>
